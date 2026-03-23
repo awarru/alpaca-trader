@@ -1,0 +1,48 @@
+# Alpaca Trader Configuration
+# Copy this file to settings.yaml and add your API keys
+
+alpaca:
+  # API Credentials (required)
+  # Get from: https://app.alpaca.markets/paper/dashboard/overview
+  api_key: "YOUR_API_KEY_HERE"
+  secret_key: "YOUR_SECRET_KEY_HERE"
+  
+  # Trading Environment
+  paper_trading: true  # Set to false for live trading (be careful!)
+  
+  # Rate Limiting
+  rate_limit: 200      # Requests per minute (Alpaca free tier)
+  max_retries: 3       # API retry attempts
+
+# Strategy Configurations
+strategies:
+  momentum_mean_reversion:
+    enabled: true
+    
+    # Capital Allocation
+    total_budget: 10000.0      # Max capital to deploy
+    max_positions: 8           # Max number of positions
+    max_per_position: 2000.0   # Max $ per position
+    min_cash_reserve: 0.20     # Keep 20% cash
+    
+    # Screening Parameters
+    min_decline: 0.10          # 10% minimum decline
+    max_decline: 0.30          # 30% maximum decline
+    min_volume: 1000000        # 1M avg daily volume
+    max_sector_positions: 3    # Max positions per sector
+    
+    # Entry Signals
+    oversold_rsi: 30           # RSI threshold for oversold
+    
+    # Exit Parameters
+    take_profit_pct: 0.15      # Take profit at 15% gain
+    hard_stop_pct: 0.10        # Hard stop at -10%
+    trailing_stop_pct: 0.08    # Trailing stop at -8%
+    time_stop_days: 60         # Exit after 60 days
+
+# Logging
+logging:
+  level: INFO                # DEBUG, INFO, WARNING, ERROR
+  file: logs/trading.log
+  max_size_mb: 10
+  backup_count: 5
